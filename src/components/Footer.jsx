@@ -57,9 +57,9 @@ export default function Footer() {
         </div>
 
         <div className="text-center p-2.5 bg-[#444] border-t border-b border-[#111] mb-4">
-          <a href="https://wa.me/917589045547" className="text-[#ddd] hover:text-[#222] hover:bg-[#1e3c72] bg-[#d8043c] px-[8px] py-[8px] mx-[2px] rounded-[5px] font-bold no-underline transition-colors inline-block text-center">Disclaimer</a>
-          <a href="https://wa.me/917589045547" className="text-[#ddd] hover:text-[#222] hover:bg-[#1e3c72] bg-[#d8043c] px-[8px] py-[8px] mx-[2px] rounded-[5px] font-bold no-underline transition-colors inline-block text-center">Privacy Policy</a>
-          <a href="https://wa.me/917589045547" className="text-[#ddd] hover:text-[#222] hover:bg-[#1e3c72] bg-[#d8043c] px-[8px] py-[8px] mx-[2px] rounded-[5px] font-bold no-underline transition-colors inline-block text-center">sitemap</a>
+          <a href="#disclaimer" className="text-[#ddd] hover:text-[#222] hover:bg-[#1e3c72] bg-[#d8043c] px-[8px] py-[8px] mx-[2px] rounded-[5px] font-bold no-underline transition-colors inline-block text-center">Disclaimer</a>
+          <a href="#privacy" className="text-[#ddd] hover:text-[#222] hover:bg-[#1e3c72] bg-[#d8043c] px-[8px] py-[8px] mx-[2px] rounded-[5px] font-bold no-underline transition-colors inline-block text-center">Privacy Policy</a>
+          <a href="#terms" className="text-[#ddd] hover:text-[#222] hover:bg-[#1e3c72] bg-[#d8043c] px-[8px] py-[8px] mx-[2px] rounded-[5px] font-bold no-underline transition-colors inline-block text-center">Terms &amp; Conditions</a>
         </div>
       </div>
     </>

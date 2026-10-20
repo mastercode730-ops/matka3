@@ -6,6 +6,9 @@ import {
   SITE_DOMAIN,
 } from "./constants";
 import { fetchTodayResults, fetchMonthlyChart, fetchAnnouncement } from "./api";
+import PrivacyPolicy from "./components/PrivacyPolicy";
+import TermsAndConditions from "./components/TermsAndConditions";
+import Disclaimer from "./components/Disclaimer";
 
 const MONTH_NAMES = [
   "January",
@@ -37,6 +40,44 @@ export default function App() {
   );
   const [chartData, setChartData] = useState(null);
   const [announcement, setAnnouncement] = useState(null);
+  const [activePage, setActivePage] = useState(() => {
+    const hash = window.location.hash.toLowerCase();
+    if (hash === "#privacy") return "privacy";
+    if (hash === "#terms") return "terms";
+    if (hash === "#disclaimer") return "disclaimer";
+    return "home";
+  });
+
+  useEffect(() => {
+    const handleHash = () => {
+      const hash = window.location.hash.toLowerCase();
+      if (hash === "#privacy") setActivePage("privacy");
+      else if (hash === "#terms") setActivePage("terms");
+      else if (hash === "#disclaimer") setActivePage("disclaimer");
+      else if (
+        hash === "" ||
+        hash === "#" ||
+        hash === "#home" ||
+        hash === "#results" ||
+        hash === "#monthly-chart"
+      ) {
+        setActivePage("home");
+      }
+    };
+    window.addEventListener("hashchange", handleHash);
+    return () => window.removeEventListener("hashchange", handleHash);
+  }, []);
+
+  const navigateTo = (page, e) => {
+    if (e) e.preventDefault();
+    setActivePage(page);
+    if (page === "home") {
+      window.history.pushState(null, "", window.location.pathname);
+    } else {
+      window.location.hash = page;
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   const loadResults = useCallback(async () => {
     try {
@@ -190,6 +231,78 @@ export default function App() {
             👤 Login / Register
           </a>
         </div>
+
+        {/* ── MAIN NAV BAR ── */}
+        <nav
+          style={{
+            display: "flex",
+            justifyContent: "center",
+            flexWrap: "wrap",
+            gap: "8px",
+            marginTop: 14,
+          }}
+        >
+          <button
+            type="button"
+            className={`today-btn ${activePage === "home" ? "active" : ""}`}
+            onClick={(e) => navigateTo("home", e)}
+          >
+            🏠 होम (Home)
+          </button>
+          <button
+            type="button"
+            className="today-btn"
+            onClick={(e) => {
+              if (activePage !== "home") {
+                navigateTo("home", e);
+                setTimeout(() => {
+                  document.querySelector(".today-table")?.scrollIntoView({ behavior: "smooth" });
+                }, 100);
+              } else {
+                document.querySelector(".today-table")?.scrollIntoView({ behavior: "smooth" });
+              }
+            }}
+          >
+            📊 रिजल्ट (Results)
+          </button>
+          <button
+            type="button"
+            className="today-btn"
+            onClick={(e) => {
+              if (activePage !== "home") {
+                navigateTo("home", e);
+                setTimeout(() => {
+                  document.querySelector(".chart-table-clean")?.scrollIntoView({ behavior: "smooth" });
+                }, 100);
+              } else {
+                document.querySelector(".chart-table-clean")?.scrollIntoView({ behavior: "smooth" });
+              }
+            }}
+          >
+            📅 मासिक चार्ट (Monthly Chart)
+          </button>
+          <button
+            type="button"
+            className={`today-btn ${activePage === "privacy" ? "active" : ""}`}
+            onClick={(e) => navigateTo("privacy", e)}
+          >
+            🔒 Privacy Policy
+          </button>
+          <button
+            type="button"
+            className={`today-btn ${activePage === "terms" ? "active" : ""}`}
+            onClick={(e) => navigateTo("terms", e)}
+          >
+            📜 Terms &amp; Conditions
+          </button>
+          <button
+            type="button"
+            className={`today-btn ${activePage === "disclaimer" ? "active" : ""}`}
+            onClick={(e) => navigateTo("disclaimer", e)}
+          >
+            ⚠️ Disclaimer
+          </button>
+        </nav>
       </header>
 
       {/* ── LIVE ANNOUNCEMENT / ADVERTISEMENT BANNER ── */}
@@ -210,8 +323,21 @@ export default function App() {
         </div>
       )}
 
-      <div className="wrap">
-        {/* ── WHATSAPP BANNER ── */}
+      {/* ── CONDITIONAL VIEW: LEGAL PAGES ── */}
+      {activePage === "privacy" && (
+        <PrivacyPolicy onBack={() => navigateTo("home")} />
+      )}
+      {activePage === "terms" && (
+        <TermsAndConditions onBack={() => navigateTo("home")} />
+      )}
+      {activePage === "disclaimer" && (
+        <Disclaimer onBack={() => navigateTo("home")} />
+      )}
+
+      {/* ── MAIN DASHBOARD (WHEN activePage is home) ── */}
+      {activePage === "home" && (
+        <div className="wrap">
+          {/* ── WHATSAPP BANNER ── */}
         <div className="wa-today-banner">
           <div>
             <div className="wa-today-title">
@@ -405,11 +531,64 @@ export default function App() {
             >
               {MONTH_NAMES[nextMIdx]?.substring(0, 3)} {nextYear} →
             </button>
+            </div>
           </div>
         </div>
+      )}
 
-        {/* ── FOOTER ── */}
+      {/* ── FOOTER (DISPLAYED ON ALL PAGES) ── */}
+      <div className="wrap">
         <footer className="footer-today">
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "center",
+              flexWrap: "wrap",
+              gap: "12px",
+              alignItems: "center",
+              marginBottom: "16px",
+            }}
+          >
+            <a
+              href="#privacy"
+              onClick={(e) => navigateTo("privacy", e)}
+              style={{
+                color: activePage === "privacy" ? "var(--gold)" : "var(--blue-lt)",
+                fontSize: "13px",
+                fontWeight: 700,
+                textDecoration: "underline",
+              }}
+            >
+              Privacy Policy
+            </a>
+            <span style={{ color: "rgba(255,255,255,0.3)" }}>•</span>
+            <a
+              href="#terms"
+              onClick={(e) => navigateTo("terms", e)}
+              style={{
+                color: activePage === "terms" ? "var(--gold)" : "var(--blue-lt)",
+                fontSize: "13px",
+                fontWeight: 700,
+                textDecoration: "underline",
+              }}
+            >
+              Terms &amp; Conditions
+            </a>
+            <span style={{ color: "rgba(255,255,255,0.3)" }}>•</span>
+            <a
+              href="#disclaimer"
+              onClick={(e) => navigateTo("disclaimer", e)}
+              style={{
+                color: activePage === "disclaimer" ? "var(--gold)" : "var(--blue-lt)",
+                fontSize: "13px",
+                fontWeight: 700,
+                textDecoration: "underline",
+              }}
+            >
+              Disclaimer
+            </a>
+          </div>
+
           <p style={{ color: "var(--dim)", marginBottom: 12 }}>
             {SITE_NAME} &bull; {SITE_DOMAIN} &bull; ALL RIGHTS RESERVED 2026
           </p>
