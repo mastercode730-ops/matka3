@@ -9,6 +9,13 @@ import { fetchTodayResults, fetchMonthlyChart, fetchAnnouncement } from "./api";
 import PrivacyPolicy from "./components/PrivacyPolicy";
 import TermsAndConditions from "./components/TermsAndConditions";
 import Disclaimer from "./components/Disclaimer";
+import {
+  BlogHomePreview,
+  BlogListPage,
+  BlogArticlePage,
+} from "./components/BlogSection";
+import { findBlogByPath } from "./data/blogs";
+import { applyPageSEO } from "./utils/seo";
 
 const MONTH_NAMES = [
   "January",
@@ -26,6 +33,24 @@ const MONTH_NAMES = [
 ];
 const REFRESH_MS = 15_000;
 
+const resolveRouteState = () => {
+  if (typeof window === "undefined") return "home";
+  const path = window.location.pathname.toLowerCase().replace(/\/+$/, "") || "/";
+  if (path === "/privacy" || path === "/privacy-policy") return "privacy";
+  if (path === "/terms" || path === "/terms-and-conditions" || path === "/terms-conditions") return "terms";
+  if (path === "/disclaimer") return "disclaimer";
+  if (path === "/blog" || path === "/blogs" || path === "/articles") return "blog";
+  const matchedBlog = findBlogByPath(path);
+  if (matchedBlog) return matchedBlog.path;
+
+  const hash = window.location.hash.toLowerCase();
+  if (hash === "#privacy") return "privacy";
+  if (hash === "#terms") return "terms";
+  if (hash === "#disclaimer") return "disclaimer";
+  if (hash === "#blog") return "blog";
+  return "home";
+};
+
 export default function App() {
   const [games, setGames] = useState([]);
   const [todayDate, setTodayDate] = useState("");
@@ -40,41 +65,55 @@ export default function App() {
   );
   const [chartData, setChartData] = useState(null);
   const [announcement, setAnnouncement] = useState(null);
-  const [activePage, setActivePage] = useState(() => {
-    const hash = window.location.hash.toLowerCase();
-    if (hash === "#privacy") return "privacy";
-    if (hash === "#terms") return "terms";
-    if (hash === "#disclaimer") return "disclaimer";
-    return "home";
-  });
+  const [activePage, setActivePage] = useState(() => resolveRouteState());
+
+  const activeBlogPost = findBlogByPath(activePage);
+  const isBlogView = activePage === "blog" || Boolean(activeBlogPost);
 
   useEffect(() => {
-    const handleHash = () => {
-      const hash = window.location.hash.toLowerCase();
-      if (hash === "#privacy") setActivePage("privacy");
-      else if (hash === "#terms") setActivePage("terms");
-      else if (hash === "#disclaimer") setActivePage("disclaimer");
-      else if (
-        hash === "" ||
-        hash === "#" ||
-        hash === "#home" ||
-        hash === "#results" ||
-        hash === "#monthly-chart"
-      ) {
-        setActivePage("home");
-      }
+    applyPageSEO({ page: activePage, blogPost: activeBlogPost });
+  }, [activePage, activeBlogPost]);
+
+  useEffect(() => {
+    const syncRoute = () => {
+      setActivePage(resolveRouteState());
     };
-    window.addEventListener("hashchange", handleHash);
-    return () => window.removeEventListener("hashchange", handleHash);
+    window.addEventListener("hashchange", syncRoute);
+    window.addEventListener("popstate", syncRoute);
+    return () => {
+      window.removeEventListener("hashchange", syncRoute);
+      window.removeEventListener("popstate", syncRoute);
+    };
   }, []);
 
   const navigateTo = (page, e) => {
-    if (e) e.preventDefault();
-    setActivePage(page);
-    if (page === "home") {
-      window.history.pushState(null, "", window.location.pathname);
+    if (e && e.preventDefault) e.preventDefault();
+    const matchedBlog = findBlogByPath(page);
+    if (matchedBlog) {
+      setActivePage(matchedBlog.path);
+      try {
+        window.history.pushState(null, "", matchedBlog.path);
+      } catch (err) {}
+    } else if (page === "blog" || page === "/blog") {
+      setActivePage("blog");
+      try {
+        window.history.pushState(null, "", "/blog");
+      } catch (err) {}
+    } else if (page === "home" || page === "/") {
+      setActivePage("home");
+      try {
+        window.history.pushState(null, "", "/");
+      } catch (err) {}
+    } else if (page === "privacy" || page === "terms" || page === "disclaimer") {
+      setActivePage(page);
+      try {
+        window.history.pushState(null, "", `/${page}`);
+      } catch (err) {}
     } else {
-      window.location.hash = page;
+      setActivePage("home");
+      try {
+        window.history.pushState(null, "", "/");
+      } catch (err) {}
     }
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -170,7 +209,7 @@ export default function App() {
   return (
     <div id="wrapper">
       {/* ── BREAKING RESULT FLASH BAR ── */}
-      {topHero && (
+      {!isBlogView && topHero && (
         <div className="lrs">
           <span className="lrs-tag">
             <i className="lrs-dot" />
@@ -200,37 +239,54 @@ export default function App() {
 
       {/* ── HEADER ── */}
       <header className="header-today">
-        <h1>{SITE_NAME}</h1>
+        {activePage === "home" ? (
+          <h1
+            style={{ cursor: "pointer" }}
+            onClick={(e) => navigateTo("home", e)}
+          >
+            {SITE_NAME}
+          </h1>
+        ) : (
+          <div
+            className="site-brand-title"
+            style={{ cursor: "pointer" }}
+            onClick={(e) => navigateTo("home", e)}
+          >
+            {SITE_NAME}
+          </div>
+        )}
         <div className="sub">
           {fmtFullDate(todayDate || new Date())} &bull; {SITE_DOMAIN}
         </div>
-        <div
-          style={{
-            marginTop: 10,
-            display: "flex",
-            gap: "10px",
-            justifyContent: "center",
-            flexWrap: "wrap",
-          }}
-        >
-          <a
-            href={WHATSAPP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-wa-today"
+        {!isBlogView && (
+          <div
+            style={{
+              marginTop: 10,
+              display: "flex",
+              gap: "10px",
+              justifyContent: "center",
+              flexWrap: "wrap",
+            }}
           >
-            💬 खाईवाल WhatsApp सपोर्ट
-          </a>
-          <a
-            href="https://www.Gabbar247.vip"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-wa-today"
-            style={{ background: "#d8043c", border: "1px solid #ff4c4c" }}
-          >
-            👤 Login / Register
-          </a>
-        </div>
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-wa-today"
+            >
+              💬 खाईवाल WhatsApp सपोर्ट
+            </a>
+            <a
+              href="https://www.Gabbar247.vip"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-wa-today"
+              style={{ background: "#d8043c", border: "1px solid #ff4c4c" }}
+            >
+              👤 Login / Register
+            </a>
+          </div>
+        )}
 
         {/* ── MAIN NAV BAR ── */}
         <nav
@@ -281,6 +337,14 @@ export default function App() {
           >
             📅 मासिक चार्ट (Monthly Chart)
           </button>
+          <a
+            href="/blog"
+            className={`today-btn ${isBlogView ? "active" : ""}`}
+            onClick={(e) => navigateTo("blog", e)}
+            style={{ textDecoration: "none" }}
+          >
+            📰 Editorial / Blog
+          </a>
           <button
             type="button"
             className={`today-btn ${activePage === "privacy" ? "active" : ""}`}
@@ -306,7 +370,7 @@ export default function App() {
       </header>
 
       {/* ── LIVE ANNOUNCEMENT / ADVERTISEMENT BANNER ── */}
-      {announcement && announcement.active && announcement.text && (
+      {!isBlogView && announcement && announcement.active && announcement.text && (
         <div className="adv-banner" role="alert">
           <div className="adv-banner-inner">
             <span className="adv-badge">📢 SPECIAL NOTICE</span>
@@ -323,7 +387,11 @@ export default function App() {
         </div>
       )}
 
-      {/* ── CONDITIONAL VIEW: LEGAL PAGES ── */}
+      {/* ── CONDITIONAL VIEW: BLOG & LEGAL PAGES ── */}
+      {activeBlogPost && (
+        <BlogArticlePage post={activeBlogPost} onNavigate={navigateTo} />
+      )}
+      {activePage === "blog" && <BlogListPage onNavigate={navigateTo} />}
       {activePage === "privacy" && (
         <PrivacyPolicy onBack={() => navigateTo("home")} />
       )}
@@ -533,6 +601,9 @@ export default function App() {
             </button>
             </div>
           </div>
+
+          {/* ── LATEST EDITORIAL / BLOG ARTICLES ── */}
+          <BlogHomePreview onNavigate={navigateTo} />
         </div>
       )}
 
@@ -550,7 +621,20 @@ export default function App() {
             }}
           >
             <a
-              href="#privacy"
+              href="/blog"
+              onClick={(e) => navigateTo("blog", e)}
+              style={{
+                color: isBlogView ? "var(--gold)" : "var(--blue-lt)",
+                fontSize: "13px",
+                fontWeight: 700,
+                textDecoration: "underline",
+              }}
+            >
+              Editorial / Blog
+            </a>
+            <span style={{ color: "rgba(255,255,255,0.3)" }}>•</span>
+            <a
+              href="/privacy"
               onClick={(e) => navigateTo("privacy", e)}
               style={{
                 color: activePage === "privacy" ? "var(--gold)" : "var(--blue-lt)",
@@ -563,7 +647,7 @@ export default function App() {
             </a>
             <span style={{ color: "rgba(255,255,255,0.3)" }}>•</span>
             <a
-              href="#terms"
+              href="/terms"
               onClick={(e) => navigateTo("terms", e)}
               style={{
                 color: activePage === "terms" ? "var(--gold)" : "var(--blue-lt)",
@@ -576,7 +660,7 @@ export default function App() {
             </a>
             <span style={{ color: "rgba(255,255,255,0.3)" }}>•</span>
             <a
-              href="#disclaimer"
+              href="/disclaimer"
               onClick={(e) => navigateTo("disclaimer", e)}
               style={{
                 color: activePage === "disclaimer" ? "var(--gold)" : "var(--blue-lt)",
@@ -592,16 +676,18 @@ export default function App() {
           <p style={{ color: "var(--dim)", marginBottom: 12 }}>
             {SITE_NAME} &bull; {SITE_DOMAIN} &bull; ALL RIGHTS RESERVED 2026
           </p>
-          <div style={{ marginBottom: 16 }}>
-            <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-wa-today"
-            >
-              💬 24x7 WhatsApp हेल्पलाइन: {WHATSAPP_NUMBER}
-            </a>
-          </div>
+          {!isBlogView && (
+            <div style={{ marginBottom: 16 }}>
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-wa-today"
+              >
+                💬 24x7 WhatsApp हेल्पलाइन: {WHATSAPP_NUMBER}
+              </a>
+            </div>
+          )}
           <div>
             <select
               value={chartMonth}
@@ -630,23 +716,27 @@ export default function App() {
       </div>
 
       {/* FLOATING WHATSAPP BUTTON */}
-      <div className="floating-wa">
-        <a
-          href={WHATSAPP_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="today-fab-wa"
-        >
-          💬 WhatsApp
-        </a>
-      </div>
+      {!isBlogView && (
+        <div className="floating-wa">
+          <a
+            href={WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="today-fab-wa"
+          >
+            💬 WhatsApp
+          </a>
+        </div>
+      )}
 
       {/* FAB */}
-      <div className="floating-bar">
-        <button className="today-fab" onClick={() => window.location.reload()}>
-          ⚡ रिफ्रेश
-        </button>
-      </div>
+      {!isBlogView && (
+        <div className="floating-bar">
+          <button className="today-fab" onClick={() => window.location.reload()}>
+            ⚡ रिफ्रेश
+          </button>
+        </div>
+      )}
     </div>
   );
 }
