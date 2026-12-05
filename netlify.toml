@@ -1,4 +1,10 @@
 [[redirects]]
+  from = "https://www.matkasatta.today/*"
+  to = "https://matkasatta.today/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/api/*"
   to = "https://betting-king-backend.onrender.com/api/:splat"
   status = 200

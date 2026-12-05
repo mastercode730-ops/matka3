@@ -3,6 +3,165 @@
 
 export const BLOG_POSTS = [
   {
+    slug: "india-financial-fraud-risk-indicator-5000-crore-case-study",
+    path: "/india-financial-fraud-risk-indicator-5000-crore-case-study/",
+    title:
+      "How India’s Fraud Risk Indicator Helped Stop Suspected Cyber Losses Worth Over ₹5,000 Crore",
+    seoTitle:
+      "How India’s Fraud Risk Indicator Helped Stop Suspected Cyber Losses Worth Over ₹5,000 Crore",
+    metaDescription:
+      "The Department of Telecommunications said its Financial Fraud Risk Indicator helped prevent suspected cyber-fraud transactions worth ₹5,043.73 crore by August 2026.",
+    primaryKeyword: "Financial Fraud Risk Indicator India",
+    supportingKeywords: [
+      "FRI DoT",
+      "cyber fraud prevention 2026",
+      "₹5043 crore fraud prevention",
+      "Digital Intelligence Platform",
+    ],
+    searchIntent: "Informational / consumer awareness",
+    category: "Real-World Public Policy Case Study",
+    author: "Matka Satta Today Editorial Desk",
+    publishedDate: "5 December 2026",
+    publishedDateISO: "2026-12-05",
+    updatedDate: "5 December 2026",
+    updatedDateISO: "2026-12-05",
+    readTime: "3–4 minutes",
+    image: "/images/matkasatta-today-05-dec-2026.webp",
+    imageWidth: 425,
+    imageHeight: 724,
+    imageAlt:
+      "Illustrative cyber monitoring team reviewing fraud-risk dashboards in an Indian operations centre",
+    imageCaption:
+      "Fraud prevention can happen before money leaves an account, not only after a victim files a complaint.",
+    excerpt:
+      "The Department of Telecommunications said its Financial Fraud Risk Indicator helped prevent suspected cyber-fraud transactions worth ₹5,043.73 crore by August 2026.",
+    sections: [
+      {
+        heading: "The story",
+        paragraphs: [
+          "Most cyber-fraud stories are told after someone has lost money. This one is about an attempt to stop a suspicious transaction before the loss happens.",
+          "In a September 2026 update, the Department of Telecommunications said its Financial Fraud Risk Indicator had helped prevent suspected cyber-fraud transactions worth ₹5,043.73 crore as of August 2026.",
+        ],
+      },
+      {
+        heading: "The key facts",
+        unorderedList: [
+          "The FRI was launched on 22 May 2025, according to the Department of Telecommunications.",
+          "The government reported ₹5,043.73 crore in suspected fraud transactions prevented by August 2026.",
+          "More than 1,600 organisations were connected to the Digital Intelligence Platform, according to the release.",
+          "The department said prevention rose from ₹660 crore in the first six months to ₹5,043.73 crore by August 2026.",
+        ],
+      },
+      {
+        heading: "What the indicator is designed to do",
+        paragraphs: [
+          "The Financial Fraud Risk Indicator gives financial institutions a risk signal about mobile numbers associated with suspected financial fraud. The idea is to help institutions apply additional checks before a suspicious transaction is processed.",
+        ],
+      },
+      {
+        heading: "Why this is a useful case study",
+        paragraphs: [
+          "The government’s figures illustrate a shift from responding only after a complaint to using shared intelligence to identify risk earlier. The release also highlights the importance of cooperation between telecom operators, banks and other organisations.",
+        ],
+      },
+      {
+        heading: "What the number does — and does not — mean",
+        paragraphs: [
+          "The ₹5,043.73 crore figure is the government’s reported value of suspected cyber-fraud transactions prevented. It should not be described as cash recovered for victims or as a guarantee that every flagged transaction was fraudulent.",
+        ],
+      },
+      {
+        heading: "The takeaway",
+        paragraphs: [
+          "Technology can help detect patterns, but users still need to verify payment requests, protect credentials and report suspicious activity quickly. Prevention works best when institutions and citizens both stay alert.",
+        ],
+      },
+    ],
+    sources: [
+      {
+        label: "PIB / Department of Telecommunications – FRI prevents suspected cyber-fraud transactions of over ₹5,000 crore (8 September 2026)",
+        url: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2307871&lang=2&reg=48&v=9",
+      },
+    ],
+    editorialNote:
+      "Figures are attributed to the Department of Telecommunications’ public statement. The amount refers to suspected transactions prevented, not confirmed recoveries.",
+  },
+  {
+    slug: "ai-powered-cyberattacks-india-online-security-2026",
+    path: "/ai-powered-cyberattacks-india-online-security-2026/",
+    title:
+      "AI-Powered Cyberattacks Are Raising the Stakes for Online Security in India",
+    seoTitle:
+      "AI-Powered Cyberattacks Are Raising the Stakes for Online Security in India",
+    metaDescription:
+      "A November Reuters report describes an Indian cybercrime agency warning financial firms about AI-enabled attacks. Here are the main lessons for everyday users.",
+    primaryKeyword: "AI cyberattacks India November 2026",
+    supportingKeywords: [
+      "I4C cyber warning",
+      "AI driven cyberattacks",
+      "financial sector cybersecurity",
+      "phishing and payment fraud",
+      "CERT-In security",
+    ],
+    searchIntent: "Informational / current affairs / digital awareness",
+    category: "Daily Editorial",
+    author: "Matka Satta Today Editorial Desk",
+    publishedDate: "29 November 2026",
+    publishedDateISO: "2026-11-29",
+    updatedDate: "29 November 2026",
+    updatedDateISO: "2026-11-29",
+    readTime: "Quick 2-minute read",
+    image: "/images/matkasatta-today-29-nov-2026.webp",
+    imageWidth: 510,
+    imageHeight: 509,
+    imageAlt: "Cybersecurity analyst examining a digital security dashboard on a laptop",
+    imageCaption:
+      "AI-enabled attacks are adding pressure on organisations to strengthen basic cybersecurity controls.",
+    excerpt:
+      "A November Reuters report describes an Indian cybercrime agency warning financial firms about AI-enabled attacks. Here are the main lessons for everyday users.",
+    sections: [
+      {
+        heading: "Why AI is changing the cyber-risk conversation",
+        paragraphs: [
+          "A Reuters report published in November said India's Indian Cybercrime Coordination Centre had warned financial institutions about financially motivated cyberattacks using AI agents.",
+          "The reported concern is that attackers can exploit unpatched software and poorly configured systems, then target automated payment infrastructure. The warning was directed at financial organisations, but it is also a reminder that digital security affects ordinary users.",
+        ],
+      },
+      {
+        heading: "What everyday users should watch for",
+        unorderedList: [
+          "Unexpected messages asking you to verify an account urgently.",
+          "Links that imitate a bank, payment app or familiar website.",
+          "Requests for OTPs, UPI PINs, passwords or remote access.",
+          "Payment instructions that suddenly change during a conversation.",
+        ],
+      },
+      {
+        heading: "Four sensible safety habits",
+        orderedList: [
+          "Keep your phone, browser and apps updated.",
+          "Use unique passwords and multi-factor authentication.",
+          "Verify payment requests through a separate, trusted channel.",
+          "Contact your bank immediately if you suspect an unauthorised transaction.",
+        ],
+      },
+      {
+        heading: "The takeaway",
+        paragraphs: [
+          "AI may make some attacks faster and more convincing, but basic precautions still matter. Pause before clicking, verify unusual requests and never share financial credentials or one-time passwords.",
+        ],
+      },
+    ],
+    sources: [
+      {
+        label: "Reuters – India cybercrime agency warns financial firms of AI-driven attacks, 4 November 2026",
+        url: "https://www.reuters.com/legal/government/india-cybercrime-agency-warns-financial-firms-ai-attacks-2026-11-04/",
+      },
+    ],
+    editorialNote:
+      "Prepared for publication dated 29 November 2026 using sources available at research time. Recheck developing updates before publishing.",
+  },
+  {
     slug: "india-online-gaming-law-201-complaints-meity-september-2026",
     path: "/india-online-gaming-law-201-complaints-meity-september-2026/",
     title:

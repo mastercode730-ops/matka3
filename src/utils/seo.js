@@ -1,9 +1,9 @@
 // src/utils/seo.js
 
 const DEFAULT_SEO = {
-  title: "Satta's Today — Matka Satta Today Live Results 2026",
+  title: "Satta's Today — Live Results & Monthly Record Chart 2026",
   description:
-    "Satta's Today superfast live results, Gali, Desawar, Faridabad, Ghaziabad and monthly record charts.",
+    "Check Satta's Today live updates, Gali, Desawar, Faridabad, and Ghaziabad schedules, sorted monthly record charts, FAQs, and editorial guides on Matka Today.",
   canonical: "https://matkasatta.today/",
   ogType: "website",
   ogImage: "https://matkasatta.today/favicon.svg",

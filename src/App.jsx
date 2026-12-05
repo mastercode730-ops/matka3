@@ -146,7 +146,8 @@ export default function App() {
     try {
       const json = await fetchMonthlyChart(month, year);
       if (json && json.success && json.rows) {
-        setChartData(json);
+        const sortedRows = [...json.rows].sort((a, b) => Number(a.day) - Number(b.day));
+        setChartData({ ...json, rows: sortedRows });
       }
     } catch (e) {
       console.warn("[Matka3] Chart API failed:", e.message);
@@ -290,6 +291,7 @@ export default function App() {
 
         {/* ── MAIN NAV BAR ── */}
         <nav
+          aria-label="Main Navigation"
           style={{
             display: "flex",
             justifyContent: "center",
@@ -298,45 +300,52 @@ export default function App() {
             marginTop: 14,
           }}
         >
-          <button
-            type="button"
+          <a
+            href="/"
             className={`today-btn ${activePage === "home" ? "active" : ""}`}
             onClick={(e) => navigateTo("home", e)}
+            style={{ textDecoration: "none" }}
           >
             🏠 होम (Home)
-          </button>
-          <button
-            type="button"
+          </a>
+          <a
+            href="/#live-results"
             className="today-btn"
+            style={{ textDecoration: "none" }}
             onClick={(e) => {
+              e.preventDefault();
               if (activePage !== "home") {
                 navigateTo("home", e);
                 setTimeout(() => {
-                  document.querySelector(".today-table")?.scrollIntoView({ behavior: "smooth" });
-                }, 100);
+                  document.getElementById("live-results")?.scrollIntoView({ behavior: "smooth" });
+                }, 120);
               } else {
-                document.querySelector(".today-table")?.scrollIntoView({ behavior: "smooth" });
+                window.history.replaceState(null, "", "/#live-results");
+                document.getElementById("live-results")?.scrollIntoView({ behavior: "smooth" });
               }
             }}
           >
             📊 रिजल्ट (Results)
-          </button>
-          <button
-            type="button"
+          </a>
+          <a
+            href="/#monthly-chart"
             className="today-btn"
+            style={{ textDecoration: "none" }}
             onClick={(e) => {
+              e.preventDefault();
               if (activePage !== "home") {
                 navigateTo("home", e);
                 setTimeout(() => {
-                  document.querySelector(".chart-table-clean")?.scrollIntoView({ behavior: "smooth" });
-                }, 100);
+                  document.getElementById("monthly-chart")?.scrollIntoView({ behavior: "smooth" });
+                }, 120);
               } else {
-                document.querySelector(".chart-table-clean")?.scrollIntoView({ behavior: "smooth" });
+                window.history.replaceState(null, "", "/#monthly-chart");
+                document.getElementById("monthly-chart")?.scrollIntoView({ behavior: "smooth" });
               }
             }}
           >
             📅 मासिक चार्ट (Monthly Chart)
-          </button>
+          </a>
           <a
             href="/blog"
             className={`today-btn ${isBlogView ? "active" : ""}`}
@@ -345,47 +354,66 @@ export default function App() {
           >
             📰 Editorial / Blog
           </a>
-          <button
-            type="button"
+          <a
+            href="/privacy"
             className={`today-btn ${activePage === "privacy" ? "active" : ""}`}
             onClick={(e) => navigateTo("privacy", e)}
+            style={{ textDecoration: "none" }}
           >
             🔒 Privacy Policy
-          </button>
-          <button
-            type="button"
+          </a>
+          <a
+            href="/terms"
             className={`today-btn ${activePage === "terms" ? "active" : ""}`}
             onClick={(e) => navigateTo("terms", e)}
+            style={{ textDecoration: "none" }}
           >
             📜 Terms &amp; Conditions
-          </button>
-          <button
-            type="button"
+          </a>
+          <a
+            href="/disclaimer"
             className={`today-btn ${activePage === "disclaimer" ? "active" : ""}`}
             onClick={(e) => navigateTo("disclaimer", e)}
+            style={{ textDecoration: "none" }}
           >
             ⚠️ Disclaimer
-          </button>
+          </a>
         </nav>
       </header>
 
       {/* ── LIVE ANNOUNCEMENT / ADVERTISEMENT BANNER ── */}
-      {!isBlogView && announcement && announcement.active && announcement.text && (
-        <div className="adv-banner" role="alert">
-          <div className="adv-banner-inner">
-            <span className="adv-badge">📢 SPECIAL NOTICE</span>
-            <span
-              className="adv-text"
-              dangerouslySetInnerHTML={{
-                __html: announcement.text.replace(
-                  /(https?:\/\/[^\s]+)/g,
-                  '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>',
-                ),
-              }}
-            />
+      {!isBlogView && announcement && announcement.active && announcement.text && (() => {
+        const cleanNotice = announcement.text.replace(/downlaod/gi, "download");
+        const hasUrl = /https?:\/\/[^\s]+/.test(cleanNotice);
+        return (
+          <div className="adv-banner" role="alert">
+            <div className="adv-banner-inner">
+              <span className="adv-badge">📢 SPECIAL NOTICE</span>
+              {hasUrl ? (
+                <span
+                  className="adv-text"
+                  dangerouslySetInnerHTML={{
+                    __html: cleanNotice.replace(
+                      /(https?:\/\/[^\s]+)/g,
+                      '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>',
+                    ),
+                  }}
+                />
+              ) : (
+                <a
+                  href={WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="adv-text"
+                  style={{ color: "inherit", textDecoration: "underline", fontWeight: 700 }}
+                >
+                  {cleanNotice} →
+                </a>
+              )}
+            </div>
           </div>
-        </div>
-      )}
+        );
+      })()}
 
       {/* ── CONDITIONAL VIEW: BLOG & LEGAL PAGES ── */}
       {activeBlogPost && (
@@ -475,7 +503,8 @@ export default function App() {
         </div>
 
         {/* ── RESULTS GRID ── */}
-        <div
+        <h2
+          id="live-results"
           style={{
             margin: "28px 0 12px",
             fontSize: "20px",
@@ -484,7 +513,7 @@ export default function App() {
           }}
         >
           ⚡ सभी सट्टा बाज़ार परिणाम (ALL LIVE RESULTS)
-        </div>
+        </h2>
 
         <div className="results-grid-today">
           {filtered.map((g) => {
@@ -524,7 +553,8 @@ export default function App() {
         </div>
 
         {/* ── MONTHLY ARCHIVE TABLE ── */}
-        <div
+        <h2
+          id="monthly-chart"
           style={{
             margin: "40px 0 12px",
             fontSize: "20px",
@@ -536,7 +566,7 @@ export default function App() {
           {chartData
             ? `${MONTH_NAMES[parseInt(chartData.month, 10) - 1]?.toUpperCase()} ${chartData.year}`
             : "ARCHIVE"}
-        </div>
+        </h2>
 
         <div className="archive-card-today">
           <table className="table-today" aria-label="Monthly Archive Chart">
@@ -604,6 +634,60 @@ export default function App() {
 
           {/* ── LATEST EDITORIAL / BLOG ARTICLES ── */}
           <BlogHomePreview onNavigate={navigateTo} />
+
+          {/* ── INFORMATIONAL GUIDE & FREQUENTLY ASKED QUESTIONS ── */}
+          <section
+            id="faq"
+            aria-labelledby="today-faq-heading"
+            style={{
+              marginTop: "36px",
+              padding: "24px 20px",
+              borderRadius: "16px",
+              background: "rgba(255, 255, 255, 0.04)",
+              border: "1px solid rgba(255, 255, 255, 0.12)",
+            }}
+          >
+            <h2
+              id="today-faq-heading"
+              style={{
+                fontSize: "20px",
+                fontWeight: 800,
+                color: "var(--blue-lt)",
+                margin: "0 0 14px",
+              }}
+            >
+              ❓ Frequently Asked Questions — Satta&apos;s Today &amp; Monthly Record Charts
+            </h2>
+            <p style={{ fontSize: "14px", lineHeight: 1.7, color: "rgba(255,255,255,0.82)", marginBottom: "18px" }}>
+              Matka Satta Today provides chronological daily schedules, monthly record charts for Desawar, Gali, Faridabad, and Ghaziabad, and verified consumer-awareness articles for informational reference.
+            </p>
+            <div style={{ display: "grid", gap: "12px" }}>
+              <article style={{ padding: "14px 16px", borderRadius: "12px", background: "rgba(0,0,0,0.28)", border: "1px solid rgba(255,255,255,0.08)" }}>
+                <h3 style={{ fontSize: "15px", fontWeight: 700, color: "#fff", margin: "0 0 6px" }}>
+                  How are the monthly record charts organized on Matka Satta Today?
+                </h3>
+                <p style={{ fontSize: "13.5px", lineHeight: 1.65, color: "rgba(255,255,255,0.78)", margin: 0 }}>
+                  Every monthly chart is sorted in chronological order from day 01 to the end of the selected month. Use the previous/next month buttons or dropdown selectors to view historical logs from 2022 through 2026.
+                </p>
+              </article>
+              <article style={{ padding: "14px 16px", borderRadius: "12px", background: "rgba(0,0,0,0.28)", border: "1px solid rgba(255,255,255,0.08)" }}>
+                <h3 style={{ fontSize: "15px", fontWeight: 700, color: "#fff", margin: "0 0 6px" }}>
+                  How often do live daily schedules refresh?
+                </h3>
+                <p style={{ fontSize: "13.5px", lineHeight: 1.65, color: "rgba(255,255,255,0.78)", margin: 0 }}>
+                  The live dashboard automatically checks for fresh entries every 15 seconds and highlights today&apos;s row inside the monthly table for quick comparison.
+                </p>
+              </article>
+              <article style={{ padding: "14px 16px", borderRadius: "12px", background: "rgba(0,0,0,0.28)", border: "1px solid rgba(255,255,255,0.08)" }}>
+                <h3 style={{ fontSize: "15px", fontWeight: 700, color: "#fff", margin: "0 0 6px" }}>
+                  Does Matka Satta Today operate wagering or offer predictions?
+                </h3>
+                <p style={{ fontSize: "13.5px", lineHeight: 1.65, color: "rgba(255,255,255,0.78)", margin: 0 }}>
+                  No. All schedules, historical charts, and editorial blog reports are strictly for informational and public-awareness reference for visitors aged 18 and above.
+                </p>
+              </article>
+            </div>
+          </section>
         </div>
       )}
 
@@ -670,6 +754,18 @@ export default function App() {
               }}
             >
               Disclaimer
+            </a>
+            <span style={{ color: "rgba(255,255,255,0.3)" }}>•</span>
+            <a
+              href="/sitemap.xml"
+              style={{
+                color: "var(--blue-lt)",
+                fontSize: "13px",
+                fontWeight: 700,
+                textDecoration: "underline",
+              }}
+            >
+              Sitemap
             </a>
           </div>
 

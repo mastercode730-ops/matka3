@@ -42,6 +42,8 @@ export function BlogHomePreview({ onNavigate }) {
               <img
                 src={post.image}
                 alt={post.imageAlt}
+                width={post.imageWidth || 510}
+                height={post.imageHeight || 510}
                 className="blog-card-thumb"
                 loading="lazy"
                 decoding="async"
@@ -115,6 +117,8 @@ export function BlogListPage({ onNavigate }) {
               <img
                 src={post.image}
                 alt={post.imageAlt}
+                width={post.imageWidth || 510}
+                height={post.imageHeight || 510}
                 className="blog-card-thumb"
                 loading="lazy"
                 decoding="async"
@@ -204,6 +208,8 @@ export function BlogArticlePage({ post, onNavigate }) {
           <img
             src={post.image}
             alt={post.imageAlt}
+            width={post.imageWidth || 510}
+            height={post.imageHeight || 510}
             className="blog-featured-img"
             loading="eager"
             decoding="async"
@@ -225,6 +231,13 @@ export function BlogArticlePage({ post, onNavigate }) {
                     <li key={idx}>{item}</li>
                   ))}
                 </ol>
+              )}
+              {section.unorderedList && (
+                <ul className="blog-ordered-list">
+                  {section.unorderedList.map((item, idx) => (
+                    <li key={idx}>{item}</li>
+                  ))}
+                </ul>
               )}
             </section>
           ))}
