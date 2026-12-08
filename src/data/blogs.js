@@ -3,6 +3,316 @@
 
 export const BLOG_POSTS = [
   {
+    slug: "whatsapp-sim-binding-india-december-2026-update",
+    path: "/whatsapp-sim-binding-india-december-2026-update/",
+    title: "WhatsApp SIM-Binding Deadline: What Indian Users Need to Know",
+    seoTitle: "WhatsApp SIM Binding in India: December 2026 Update",
+    metaDescription: "India’s 31 December SIM-binding deadline has sparked debate over messaging security and linked devices. Here is what WhatsApp users should know.",
+    primaryKeyword: "WhatsApp SIM binding India",
+    supportingKeywords: ["SIM binding deadline December 2026", "messaging app security", "linked devices India", "telecom cyber security rules"],
+    searchIntent: "Informational / consumer awareness",
+    category: "Tech & Privacy",
+    author: "Matka Satta Today Editorial Desk",
+    publishedDate: "7 December 2026",
+    publishedDateISO: "2026-12-07",
+    updatedDate: "7 December 2026",
+    updatedDateISO: "2026-12-07",
+    readTime: "3–4 minutes",
+    image: "/images/matkasatta-today-07-dec-2026.webp",
+    imageWidth: 434,
+    imageHeight: 724,
+    imageAlt: "Smartphone showing a generic messaging conversation beside a SIM card; illustrative image.",
+    imageCaption: "Illustrative AI-generated editorial image; not a photograph of a specific event or official.",
+    excerpt: "India’s 31 December SIM-binding deadline has sparked debate over messaging security and linked devices. Here is what WhatsApp users should know.",
+    sections: [
+      {
+        heading: "The Story",
+        paragraphs: [
+          "A phone number is often the key to a messaging account. India’s SIM-binding requirement has put that connection under the spotlight again. Reuters reported on 2 December 2026 that WhatsApp was resisting parts of the requirement, while the government maintained a 31 December compliance deadline.",
+        ],
+      },
+      {
+        heading: "What Does SIM Binding Mean?",
+        paragraphs: [
+          "The requirement is intended to keep a messaging account linked to the SIM used to register it. Reports describe the app needing to stop working if that SIM is removed, along with periodic logouts from linked computer sessions.",
+        ],
+      },
+      {
+        heading: "Why Is the Government Pushing IT?",
+        paragraphs: [
+          "The stated objective is to make it harder for fraudsters to continue using accounts after the registered SIM has been removed or deactivated. The issue is being discussed in the wider context of impersonation and online fraud.",
+        ],
+      },
+      {
+        heading: "Why Is There A Debate?",
+        paragraphs: [
+          "Supporters see stronger account-to-SIM linkage as a possible security measure. Critics raise concerns about inconvenience for people who use linked devices, travel, change phones or rely on messaging across devices. The effectiveness and proportionality of the measure are also being questioned.",
+        ],
+      },
+      {
+        heading: "What Should Users Do Now?",
+        paragraphs: [
+          "Keep access to the mobile number linked to the account, review linked devices, enable available account security features and never share verification codes. Watch for official in-app notices rather than messages claiming to offer a special SIM-binding fix.",
+        ],
+      },
+      {
+        heading: "What Happens Next?",
+        paragraphs: [
+          "The reported deadline is 31 December 2026. The compliance process and any resulting user-facing changes should be checked against official announcements and updates from the app itself.",
+        ],
+      },
+      {
+        heading: "The Quick Take",
+        unorderedList: [
+          "Reported deadline: 31 December 2026",
+          "Focus: link messaging accounts to the registered SIM",
+          "Linked computer sessions are part of the discussion",
+          "Never share WhatsApp verification codes",
+        ],
+      }
+    ],
+    sources: [
+      {
+        label: "Reuters – WhatsApp resists India’s SIM-card rule for messaging apps, 2 December 2026",
+        url: "https://www.reuters.com/legal/litigation/whatsapp-resists-indias-sim-card-rule-messaging-apps-latest-regulatory-spat-2026-12-02/",
+      },
+      {
+        label: "Moneycontrol – Government seeks compliance demonstration from WhatsApp and Telegram, 3 December 2026 This article reports the policy debate as described by news sources on 2–3 December 2026. It does not assume that all user-facing changes have already been implemented.",
+        url: "https://www.moneycontrol.com/news/telecom/sim-binding-govt-seeks-compliance-demonstration-from-whatsapp-telegram-next-week-14095256.html",
+      }
+    ],
+    editorialNote: "Editorial note: Concise factual explainer prepared on 7 December 2026. Featured image is illustrative.",
+  },
+  {
+    slug: "biodiversity-benefit-sharing-9-75-crore-states-uts-2026",
+    path: "/biodiversity-benefit-sharing-9-75-crore-states-uts-2026/",
+    title: "₹9.75 Crore for Biodiversity: How AYUSH Benefit- Sharing Funds Reach States and Communities",
+    seoTitle: "Biodiversity Benefit-Sharing: ₹9.75 Crore Released to States and UTs",
+    metaDescription: "The National Biodiversity Authority released ₹9.75 crore in ABS funds to 28 states and four UTs. Learn how AYUSH-linked contributions can support conservation.",
+    primaryKeyword: "Access and Benefit Sharing India 2026",
+    supportingKeywords: ["National Biodiversity Authority", "AYUSH biodiversity funds", "medicinal plant conservation", "Biodiversity Management Committees"],
+    searchIntent: "Informational / consumer awareness",
+    category: "Environment",
+    author: "Matka Satta Today Editorial Desk",
+    publishedDate: "6 December 2026",
+    publishedDateISO: "2026-12-06",
+    updatedDate: "6 December 2026",
+    updatedDateISO: "2026-12-06",
+    readTime: "3–4 minutes",
+    image: "/images/matkasatta-today-06-dec-2026-b.webp",
+    imageWidth: 434,
+    imageHeight: 724,
+    imageAlt: "Researchers and local community members documenting medicinal plants in a green habitat; illustrative conservation image.",
+    imageCaption: "Illustrative AI-generated editorial image; not an official event, person, laboratory or field photograph.",
+    excerpt: "The National Biodiversity Authority released ₹9.75 crore in ABS funds to 28 states and four UTs. Learn how AYUSH-linked contributions can support conservation.",
+    sections: [
+      {
+        heading: "The Story",
+        paragraphs: [
+          "Medicinal plants are part of India’s healthcare traditions and also support commercial products. A recent government announcement highlights a mechanism intended to ensure that the use of biological resources contributes to conservation and local benefit-sharing. On 4 December 2026, the National Biodiversity Authority released about ₹9.75 crore to state and Union Territory biodiversity bodies.",
+        ],
+      },
+      {
+        heading: "Where Did the Money Go?",
+        unorderedList: [
+          "The National Biodiversity Authority disbursed ₹9.75 crore to 28 State Biodiversity Boards and four Union Territory Biodiversity Councils.",
+          "The funds came from Access and Benefit Sharing contributions paid by AYUSH product manufacturers using 231 medicinal plants and other biological resources.",
+          "The ten listed resources—including ashwagandha, guggul, black pepper, amla, neem, shatavari, punarnava, bhringraj, gokhura and ginger—accounted for about ₹4.98 crore, or 51.1% of the total.",
+        ],
+      },
+      {
+        heading: "What Is Access and Benefit Sharing?",
+        paragraphs: [
+          "Access and Benefit Sharing, often shortened to ABS, is a mechanism under India’s biodiversity framework. In simple terms, when biological resources are commercially used, the system can require benefit-sharing contributions. The idea is to connect commercial utilisation with conservation and fairer distribution of benefits.",
+        ],
+      },
+      {
+        heading: "What Can the Funds Support?",
+        paragraphs: [
+          "The government says the money can support stronger Biodiversity Management Committees, updates to People’s Biodiversity Registers, habitat restoration, medicinal-plant conservation, research, capacity building and community-based initiatives.",
+        ],
+      },
+      {
+        heading: "Why Local Bodies Matter",
+        paragraphs: [
+          "Biodiversity is not protected only through national parks or large programmes. Local institutions and communities often hold important knowledge about native plants, habitats and sustainable use. Supporting these bodies can help connect conservation plans with ground-level priorities.",
+        ],
+      },
+      {
+        heading: "The Bigger Question",
+        paragraphs: [
+          "The announcement is an allocation milestone. Its long-term value will depend on how transparently funds are used, whether local communities participate and whether conservation work produces measurable benefits for biological resources and habitats.",
+        ],
+      },
+      {
+        heading: "The Quick Take",
+        unorderedList: [
+          "Funds released: ₹9.75 crore",
+          "Coverage: 28 states and 4 UTs",
+          "Biological resources covered: 231",
+          "Top 10 resources contributed about 51.1% of the total",
+        ],
+      }
+    ],
+    sources: [
+      {
+        label: "PIB / Ministry of Environment, Forest and Climate Change – NBA releases ₹9.75 crore under ABS mechanism, 4 December 2026 The ₹9.75 crore is the amount released to biodiversity bodies, not a direct cash payment to individual households. The permitted uses are described in the government release and applicable biodiversity framework.",
+        url: "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2345644&lang=1&reg=3",
+      }
+    ],
+    editorialNote: "Editorial note: This article is for general information. Confirm the latest official source before publishing later updates or changing figures.",
+  },
+  {
+    slug: "four-cheetah-cubs-kuno-india-population-66-december-2026",
+    path: "/four-cheetah-cubs-kuno-india-population-66-december-2026/",
+    title: "Four New Cheetah Cubs at Kuno Take India’s",
+    seoTitle: "Four Cheetah Cubs Born at Kuno: India’s Population Reaches 66",
+    metaDescription: "Four cheetah cubs were born at Kuno National Park on 4 December 2026, taking India’s reported cheetah population to 66. Read what the milestone means.",
+    primaryKeyword: "Kuno cheetah cubs December 2026",
+    supportingKeywords: ["Project Cheetah India", "cheetah population 66", "Kuno National Park", "wildlife conservation India"],
+    searchIntent: "Informational / consumer awareness",
+    category: "Wildlife",
+    author: "Matka Satta Today Editorial Desk",
+    publishedDate: "6 December 2026",
+    publishedDateISO: "2026-12-06",
+    updatedDate: "6 December 2026",
+    updatedDateISO: "2026-12-06",
+    readTime: "3–4 minutes",
+    image: "/images/matkasatta-today-06-dec-2026-a.webp",
+    imageWidth: 413,
+    imageHeight: 724,
+    imageAlt: "A mother cheetah resting beside four young cubs in grassland; illustrative wildlife image.",
+    imageCaption: "Illustrative AI-generated editorial image; not an official match, laboratory or wildlife photograph.",
+    excerpt: "Four cheetah cubs were born at Kuno National Park on 4 December 2026, taking India’s reported cheetah population to 66. Read what the milestone means.",
+    sections: [
+      {
+        heading: "The Story",
+        paragraphs: [
+          "There was a special development at Madhya Pradesh’s Kuno National Park on 4 December. A Botswana-born female cheetah named KOMG 2 gave birth to four cubs, taking India’s cheetah population to 66, according to the Environment Ministry.",
+        ],
+      },
+      {
+        heading: "The Update in 20 Seconds",
+        unorderedList: [
+          "Four cubs were born on 4 December 2026 at Kuno National Park.",
+          "The mother, KOMG 2, is a female cheetah from Botswana, aged around two and a half years.",
+          "The Ministry reported India’s total cheetah population at 66, including 47 born in India.",
+          "The birth coincided with International Cheetah Day.",
+        ],
+      },
+      {
+        heading: "Why This Birth Is Important",
+        paragraphs: [
+          "Project Cheetah began in September 2022 with the arrival of eight cheetahs from Namibia. Animals were later brought from South Africa and Botswana. Births in India are an important part of the effort to move from reintroduction towards a population that can sustain itself over time.",
+        ],
+      },
+      {
+        heading: "A Population Number Is Only One Measure",
+        paragraphs: [
+          "A higher count is encouraging, but it does not by itself prove long-term conservation success. Cub survival, health, genetic diversity, habitat quality, prey availability and the ability of animals to reproduce in the wild all matter.",
+        ],
+      },
+      {
+        heading: "The Project Is Expanding Beyond One Park",
+        paragraphs: [
+          "The government says cheetahs have also been moved to other protected landscapes in Madhya Pradesh, including Gandhi Sagar and Nauradehi. Expanding suitable habitats can reduce dependence on a single site, but each landscape requires careful monitoring and management.",
+        ],
+      },
+      {
+        heading: "What Conservation Teams Must Focus on Next",
+        paragraphs: [
+          "The immediate priority is the health and survival of the new cubs and their mother. Over the longer term, conservation teams will need to track survival, breeding, habitat conditions and human-wildlife interactions. That is how a promising headline can become lasting progress.",
+        ],
+      },
+      {
+        heading: "The Quick Take",
+        unorderedList: [
+          "New cubs: 4",
+          "Location: Kuno National Park, Madhya Pradesh",
+          "Reported national population: 66",
+          "India-born individuals: 47",
+        ],
+      }
+    ],
+    sources: [
+      {
+        label: "PIB / Ministry of Environment, Forest and Climate Change – Four cheetah cubs born at Kuno; population rises to 66, 4 December 2026",
+        url: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2345500&lang=2&reg=48",
+      },
+      {
+        label: "PIB – Project Cheetah moves towards stabilisation with 66 cheetahs, 4 December 2026 Population figures reflect the Ministry’s announcement on 4 December 2026. They are a snapshot, not a guarantee of cub survival or long-term population stability.",
+        url: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2345795&lang=1&reg=3",
+      }
+    ],
+    editorialNote: "Editorial note: This article is written for general information. Check the linked primary source for later updates before republishing or changing figures.",
+  },
+  {
+    slug: "delhi-stolen-phone-interstate-cyber-fraud-investigation",
+    path: "/delhi-stolen-phone-interstate-cyber-fraud-investigation/",
+    title: "An Elderly Man Reported a Stolen Phone. The Trail Led to an Alleged Jaipur Fraud Network",
+    seoTitle: "Delhi Stolen Phone Case: Police Trace Alleged Interstate Cyber Fraud Network",
+    metaDescription: "A Delhi investigation into an elderly man's stolen phone reportedly led police to an alleged interstate network involving mule accounts and a call-centre-style operation.",
+    primaryKeyword: "Delhi stolen phone cyber fraud",
+    supportingKeywords: ["mule accounts", "Jaipur cybercrime", "mobile banking safety"],
+    searchIntent: "Informational / consumer awareness",
+    category: "Cyber Safety Case Study",
+    author: "Matka Satta Today Editorial Desk",
+    publishedDate: "5 December 2026",
+    publishedDateISO: "2026-12-05",
+    updatedDate: "5 December 2026",
+    updatedDateISO: "2026-12-05",
+    readTime: "3–4 minutes",
+    image: "/images/matkasatta-today-05-dec-2026-b.webp",
+    imageWidth: 445,
+    imageHeight: 260,
+    imageAlt: "Cybercrime investigator working at a computer; illustrative image, not a depiction of the actual",
+    imageCaption: "Illustrative AI-generated image. It is not a photograph of the actual people, locations, or events described.",
+    excerpt: "A Delhi investigation into an elderly man's stolen phone reportedly led police to an alleged interstate network involving mule accounts and a call-centre-style operation.",
+    sections: [
+      {
+        heading: "A missing phone, then unexpected bank messages",
+        paragraphs: [
+          "For an 88-year-old Delhi resident, the first problem was the theft of his mobile phone. The more alarming discovery came later. After obtaining a replacement SIM, he reportedly began receiving bank messages about withdrawals he had not authorized.",
+          "The Indian Express reported that the case began with a phone theft complaint from West Patel Nagar. The report said the man later received alerts about three unauthorised withdrawals totalling ₹70,000. He reported the transactions through the cybercrime helpline.",
+        ],
+      },
+      {
+        heading: "How the investigation widened",
+        paragraphs: [
+          "What looked at first like a stolen handset case reportedly led Delhi Police to an alleged interstate network. According to the newspaper, investigators arrested nine people in coordinated operations in Jaipur and parts of Uttar Pradesh. Police alleged that one group used stolen phones and banking credentials to access accounts and move money through mule accounts, while another group arranged bank accounts, debit cards, SIM cards and point-of-sale machines.",
+          "The report said investigators traced a call-centre-style operation in Jaipur. The case demonstrates why a stolen phone can create risks beyond the value of the device itself, particularly when it is connected to banking, email and account-recovery services.",
+        ],
+      },
+      {
+        heading: "What to do immediately after a phone is stolen",
+        paragraphs: [
+          "Contact your mobile operator to block the SIM and ask about replacement or duplicate-SIM activity. Use another trusted device to secure your primary email, banking and payment accounts. Contact banks and payment providers to block or monitor access where necessary. Change passwords and sign out of active sessions if the service offers that option.",
+          "Report the theft to the police and preserve the complaint number. If unauthorised financial transactions appear, contact the bank immediately and report them to 1930. Do not wait until the next statement arrives.",
+        ],
+      },
+      {
+        heading: "Make the phone harder to misuse before it goes missing",
+        paragraphs: [
+          "Use a strong screen lock rather than an easily guessed PIN. Keep device-finding and remote-lock features enabled. Avoid storing banking passwords in plain notes or messages. Protect the email account that controls password resets with a strong, unique password and multi-factor authentication. Set a SIM PIN if supported by your operator and device, and keep your phone’s software updated.",
+        ],
+      },
+      {
+        heading: "An investigation is not a verdict",
+        paragraphs: [
+          "The Indian Express report described arrests and allegations made during the investigation. It did not establish the guilt of every arrested person. The case should be understood as a reported police investigation, with any later court findings checked separately.",
+          "The broader message is practical: a stolen phone should be treated as a possible account-security incident. Block access quickly, alert financial institutions and report suspicious transactions without delay.",
+        ],
+      }
+    ],
+    sources: [
+      {
+        label: "The Indian Express, 10 August 2026: “How 88-year-old man’s stolen phone led Delhi Police to interstate financial fraud.”",
+        url: "https://indianexpress.com/article/cities/delhi/how-88-year-old-mans-stolen-phone-led-delhi-police-to-interstate-financial-fraud-10826892/",
+      }
+    ],
+    editorialNote: "This article summarizes publicly reported allegations and investigative updates available from the cited source. Arrests and police allegations are not proof of guilt. Verify case status and update this article before publication if a later court or police update is available.",
+  },
+  {
     slug: "india-financial-fraud-risk-indicator-5000-crore-case-study",
     path: "/india-financial-fraud-risk-indicator-5000-crore-case-study/",
     title:
